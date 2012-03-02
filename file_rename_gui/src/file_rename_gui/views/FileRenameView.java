@@ -11,6 +11,11 @@ import org.eclipse.swt.widgets.Label;
 import org.eclipse.swt.widgets.Text;
 import org.eclipse.ui.part.ViewPart;
 
+/**
+ * 
+ * @author mckelvym
+ * 
+ */
 public class FileRenameView extends ViewPart implements IFileRenameView
 {
 	public static final String	ID	= FileRenameView.class.getName()
