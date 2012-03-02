@@ -22,21 +22,24 @@
    <extension
          point="org.eclipse.ui.views">
       <view
-            name="View"
-            class="file_rename_gui.View"
-            id="file_rename_gui.view">
+            name="File Rename"
+            class="file_rename_gui.views.FileRenameView"
+            id="file_rename_gui.filerenameview">
       </view>
    </extension>
    <extension
          point="org.eclipse.ui.perspectiveExtensions">
       <perspectiveExtension
-            targetID="*">
+            targetID="file_rename_gui.perspective">
          <view
-               standalone="true"
+               closeable="false"
+               id="file_rename_gui.filerenameview"
                minimized="false"
-               relative="org.eclipse.ui.editorss"
                relationship="left"
-               id="file_rename_gui.view">
+               relative="org.eclipse.ui.editorss"
+               showTitle="false"
+               standalone="true"
+               visible="true">
          </view>
       </perspectiveExtension>
    </extension>
