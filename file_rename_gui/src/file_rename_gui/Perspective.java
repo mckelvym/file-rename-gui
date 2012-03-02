@@ -3,6 +3,9 @@ package file_rename_gui;
 import org.eclipse.ui.IPageLayout;
 import org.eclipse.ui.IPerspectiveFactory;
 
+/**
+ * @author mckelvym
+ */
 public class Perspective implements IPerspectiveFactory
 {
 	public static String	ID	= Perspective.class.getName().toLowerCase();

@@ -4,6 +4,10 @@ import org.eclipse.ui.application.IWorkbenchWindowConfigurer;
 import org.eclipse.ui.application.WorkbenchAdvisor;
 import org.eclipse.ui.application.WorkbenchWindowAdvisor;
 
+/**
+ * @author mckelvym
+ *
+ */
 public class ApplicationWorkbenchAdvisor extends WorkbenchAdvisor
 {
 	@Override

@@ -4,7 +4,7 @@
 package file_rename_gui.managers;
 
 /**
- * @author mark
+ * @author mckelvym
  *
  */
 public class Manager
