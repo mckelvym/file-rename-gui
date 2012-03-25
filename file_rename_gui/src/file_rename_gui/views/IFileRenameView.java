@@ -1,6 +1,8 @@
 package file_rename_gui.views;
 
-public interface IFileRenameView
+import org.eclipse.ui.IViewPart;
+
+public interface IFileRenameView extends IAbstractViewPartUtil, IViewPart
 {
 
 }

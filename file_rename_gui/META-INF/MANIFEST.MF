@@ -6,6 +6,8 @@ Bundle-Version: 1.0.0.qualifier
 Bundle-Activator: file_rename_gui.Activator
 Bundle-Vendor: mckelvym
 Require-Bundle: org.eclipse.ui,
- org.eclipse.core.runtime
+ org.eclipse.core.runtime,
+ guava;bundle-version="11.0.2",
+ org.apache.log4j;bundle-version="1.2.16"
 Bundle-RequiredExecutionEnvironment: JavaSE-1.6
 Bundle-ActivationPolicy: lazy

@@ -1,12 +1,11 @@
 package file_rename_gui;
 
-import org.eclipse.swt.graphics.Point;
-import org.eclipse.ui.PlatformUI;
-import org.eclipse.ui.WorkbenchException;
 import org.eclipse.ui.application.ActionBarAdvisor;
 import org.eclipse.ui.application.IActionBarConfigurer;
 import org.eclipse.ui.application.IWorkbenchWindowConfigurer;
 import org.eclipse.ui.application.WorkbenchWindowAdvisor;
+
+import file_rename_gui.managers.Manager;
 
 /**
  * @author mckelvym
@@ -27,13 +26,22 @@ public class ApplicationWorkbenchWindowAdvisor extends WorkbenchWindowAdvisor
 		return new ApplicationActionBarAdvisor(configurer);
 	}
 
+	/*
+	 * (non-Javadoc)
+	 * @see org.eclipse.ui.application.WorkbenchWindowAdvisor#postWindowOpen()
+	 */
+	@Override
+	public void postWindowOpen()
+	{
+		Manager.getInstance().postStartup();
+
+	}
+
 	@Override
 	public void preWindowOpen()
 	{
-		final IWorkbenchWindowConfigurer configurer = getWindowConfigurer();
-		configurer.setInitialSize(new Point(400, 300));
-		configurer.setShowCoolBar(false);
-		configurer.setShowStatusLine(false);
+		Manager.getInstance().setWorkbenchWindowConfigurer(
+				getWindowConfigurer());
 	}
 
 }

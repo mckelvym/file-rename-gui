@@ -7,6 +7,7 @@ import org.eclipse.ui.application.IActionBarConfigurer;
  * An action bar advisor is responsible for creating, adding, and disposing of
  * the actions added to a workbench window. Each window will be populated with
  * new actions.
+ * 
  * @author mckelvym
  */
 public class ApplicationActionBarAdvisor extends ActionBarAdvisor

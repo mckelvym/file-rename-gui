@@ -23,8 +23,8 @@
          point="org.eclipse.ui.views">
       <view
             name="File Rename"
-            class="file_rename_gui.views.FileRenameView"
-            id="file_rename_gui.filerenameview">
+            class="file_rename_gui.views.impl.FileRenameView"
+            id="file_rename_gui.views.impl.filerenameview">
       </view>
    </extension>
    <extension
@@ -33,13 +33,14 @@
             targetID="file_rename_gui.perspective">
          <view
                closeable="false"
-               id="file_rename_gui.filerenameview"
+               id="file_rename_gui.views.impl.filerenameview"
                minimized="false"
+               moveable="false"
                relationship="left"
                relative="org.eclipse.ui.editorss"
                showTitle="false"
                standalone="true"
-               visible="true">
+               visible="false">
          </view>
       </perspectiveExtension>
    </extension>

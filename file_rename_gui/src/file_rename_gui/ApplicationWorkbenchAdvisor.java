@@ -6,7 +6,7 @@ import org.eclipse.ui.application.WorkbenchWindowAdvisor;
 
 /**
  * @author mckelvym
- *
+ * 
  */
 public class ApplicationWorkbenchAdvisor extends WorkbenchAdvisor
 {
