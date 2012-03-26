@@ -4,6 +4,8 @@ package file_rename_gui.views.impl;
  * 
  */
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.io.File;
 
 import org.eclipse.core.runtime.IProgressMonitor;
@@ -19,16 +21,34 @@ import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.part.ViewPart;
 import org.eclipse.ui.progress.UIJob;
 
-import file_rename_gui.views.IAbstractViewPartUtil;
+import file_rename_gui.views.IView;
 
 /**
  * View/UI related utility methods
  * 
  * @author mckelvym
  */
-public abstract class AbstractViewPart extends ViewPart implements
-		IAbstractViewPartUtil
+public abstract class AbstractViewPart extends ViewPart implements IView
 {
+	protected PropertyChangeSupport	m_PropertyListeners;
+
+	public AbstractViewPart()
+	{
+		m_PropertyListeners = new PropertyChangeSupport(this);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * @see
+	 * file_rename_gui.util.IPropertyChangeListenable#addPropertyChangeListener
+	 * (java.beans.PropertyChangeListener)
+	 */
+	@Override
+	public void addPropertyChangeListener(final PropertyChangeListener listener)
+	{
+		m_PropertyListeners.addPropertyChangeListener(listener);
+	}
+
 	/**
 	 * Open a YES/NO Question dialog to the user displaying the given message
 	 * and customized title.
@@ -55,6 +75,32 @@ public abstract class AbstractViewPart extends ViewPart implements
 		{
 			return false;
 		}
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * @see
+	 * file_rename_gui.util.IPropertyChangeListenable#firePropertyChange(java
+	 * .lang.String, java.lang.Object, java.lang.Object)
+	 */
+	@Override
+	public void firePropertyChange(final String propertyName,
+			final Object oldValue, final Object newValue)
+	{
+		m_PropertyListeners
+				.firePropertyChange(propertyName, oldValue, newValue);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * @see
+	 * file_rename_gui.util.IPropertyChangeListenable#getPropertyChangeListeners
+	 * ()
+	 */
+	@Override
+	public PropertyChangeListener[] getPropertyChangeListeners()
+	{
+		return m_PropertyListeners.getPropertyChangeListeners();
 	}
 
 	/**
@@ -89,6 +135,16 @@ public abstract class AbstractViewPart extends ViewPart implements
 		return shell;
 	}
 
+	/*
+	 * (non-Javadoc)
+	 * @see file_rename_gui.util.IPropertyChangeListenable#hasListeners()
+	 */
+	@Override
+	public boolean hasListeners()
+	{
+		return getPropertyChangeListeners().length > 0;
+	}
+
 	/**
 	 * Convenience method to open a simple Yes/No question dialog.
 	 * 
@@ -102,6 +158,19 @@ public abstract class AbstractViewPart extends ViewPart implements
 	public Boolean openQuestion(final String p_Title, final String p_Message)
 	{
 		return MessageDialog.openQuestion(getShell(), p_Title, p_Message);
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * @see
+	 * file_rename_gui.util.IPropertyChangeListenable#removePropertyChangeListener
+	 * (java.beans.PropertyChangeListener)
+	 */
+	@Override
+	public void removePropertyChangeListener(
+			final PropertyChangeListener listener)
+	{
+		m_PropertyListeners.removePropertyChangeListener(listener);
 	}
 
 	protected void showDialog(final int p_Style, final String p_Title,

@@ -8,15 +8,14 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.util.concurrent.Callable;
 
-import org.eclipse.ui.IViewPart;
-
 import file_rename_gui.models.IModel;
+import file_rename_gui.views.IView;
 
 /**
  * @author mckelvym
  * 
  */
-public abstract class AbstractPresenter<M extends IModel, V extends IViewPart>
+public abstract class AbstractPresenter<M extends IModel, V extends IView>
 		implements IPresenter<M, V>
 {
 	protected final M	m_Model;

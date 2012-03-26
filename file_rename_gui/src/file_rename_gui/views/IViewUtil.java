@@ -14,7 +14,7 @@ import file_rename_gui.views.impl.AbstractViewPart;
  * @author mckelvym
  * 
  */
-public interface IAbstractViewPartUtil extends IViewPart
+public interface IViewUtil extends IViewPart
 {
 
 	/**
